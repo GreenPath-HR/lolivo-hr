@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>متابعة مشروع الموارد البشرية — لوليفو</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;900&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --g900:#0d3b2a;--g800:#1a5c45;--g700:#1f6e52;--g600:#267d5f;
+  --g500:#2e9470;--g400:#45b088;--g300:#7ccbaf;--g200:#b3e0d2;
+  --g100:#d9f0e9;--g50:#f0faf6;
+  --gold6:#9a6e1a;--gold4:#c9a84c;--gold3:#dfc080;--gold1:#f7efd8;--gold0:#fdf8ed;
+  --t900:#0d1f18;--t700:#1e3d2f;--t500:#3d6b57;--t400:#5a8a74;--t300:#8ab5a2;
+  --bg:#f7faf9;--surf:#fff;--surf2:#f7faf9;--surf3:#eef6f3;
+  --bd:#d5e8e0;--bdl:#e8f4f0;
+  --sh-sm:0 1px 3px rgba(13,59,42,.08),0 1px 2px rgba(13,59,42,.04);
+  --sh-md:0 4px 12px rgba(13,59,42,.10),0 2px 4px rgba(13,59,42,.06);
+  --sh-lg:0 10px 30px rgba(13,59,42,.12),0 4px 8px rgba(13,59,42,.06);
+  --r:12px;--rs:8px;--rxs:6px;
+  --font:'Cairo','Tajawal',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--t900);min-height:100vh;direction:rtl}
+
+/* HEADER */
+.header{background:var(--g800);background-image:linear-gradient(135deg,var(--g900) 0%,var(--g700) 60%,var(--g600) 100%);position:sticky;top:0;z-index:200;box-shadow:var(--sh-lg)}
+.hdr-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 32px;border-bottom:1px solid rgba(255,255,255,.10)}
+.logo-block{display:flex;align-items:center;gap:14px}
+.logo-emblem{width:50px;height:50px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.logo-ar{font-size:21px;font-weight:700;color:#fff;line-height:1.1}
+.logo-en{font-size:10px;letter-spacing:.25em;opacity:.55;color:#fff;text-transform:uppercase}
+.hdr-center{text-align:center;color:#fff}
+.hdr-title{font-size:15px;font-weight:600}
+.hdr-sub{font-size:11px;opacity:.5;margin-top:2px}
+.hdr-meta{text-align:left;color:rgba(255,255,255,.7)}
+.hdr-date{font-size:12px;font-weight:500;color:var(--gold3);direction:ltr}
+.hdr-sync{font-size:11px;opacity:.5;margin-top:3px;display:flex;align-items:center;gap:5px;justify-content:flex-end}
+.sync-dot{width:6px;height:6px;border-radius:50%;background:#4ade80;animation:pulse 2s ease infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.85)}}
+
+/* TABS */
+.nav-tabs{display:flex;padding:0 32px;gap:4px;background:rgba(0,0,0,.15);overflow-x:auto}
+.nav-tab{padding:10px 18px;font-size:13px;font-family:var(--font);font-weight:500;color:rgba(255,255,255,.5);cursor:pointer;border-bottom:2.5px solid transparent;transition:all .2s;white-space:nowrap;display:flex;align-items:center;gap:6px;user-select:none}
+.nav-tab:hover{color:rgba(255,255,255,.85)}
+.nav-tab.active{color:#fff;border-bottom-color:var(--gold4);background:rgba(255,255,255,.06)}
+
+/* MAIN */
+.main{max-width:1100px;margin:0 auto;padding:24px 20px}
+.panel{display:none}.panel.active{display:block}
+
+/* STATS */
+.stats-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:20px}
+.stat-card{background:var(--surf);border:1px solid var(--bdl);border-radius:var(--r);padding:16px;text-align:center;box-shadow:var(--sh-sm);position:relative;overflow:hidden;transition:box-shadow .2s,transform .2s}
+.stat-card::before{content:'';position:absolute;top:0;right:0;left:0;height:3px;background:var(--g300);border-radius:var(--r) var(--r) 0 0}
+.stat-card.gold::before{background:var(--gold4)}.stat-card.red::before{background:#f87171}.stat-card.blue::before{background:#60a5fa}
+.stat-card:hover{box-shadow:var(--sh-md);transform:translateY(-1px)}
+.stat-num{font-size:30px;font-weight:700;color:var(--g800);line-height:1;font-variant-numeric:tabular-nums}
+.stat-card.gold .stat-num{color:var(--gold6)}.stat-card.red .stat-num{color:#dc2626}.stat-card.blue .stat-num{color:#2563eb}
+.stat-label{font-size:11px;color:var(--t400);margin-top:5px}
+
+/* OVERALL */
+.overall-card{background:var(--surf);border:1px solid var(--bdl);border-radius:var(--r);padding:20px 26px;margin-bottom:20px;box-shadow:var(--sh-sm);display:flex;align-items:center;gap:22px}
+.overall-ring{width:76px;height:76px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;flex-shrink:0;transition:background .5s}
+.overall-ring::before{content:'';position:absolute;inset:10px;border-radius:50%;background:var(--surf)}
+.overall-pct-num{position:relative;font-size:17px;font-weight:700;color:var(--g800);z-index:1}
+.overall-right{flex:1}
+.overall-title{font-size:14px;font-weight:600;color:var(--t700);margin-bottom:9px}
+.overall-track{height:9px;background:var(--g100);border-radius:5px;overflow:hidden;margin-bottom:7px}
+.overall-fill{height:100%;background:linear-gradient(90deg,var(--g400),var(--g600));border-radius:5px;transition:width .6s cubic-bezier(.4,0,.2,1);width:0%}
+.overall-sub{font-size:11px;color:var(--t400);display:flex;justify-content:space-between}
+
+/* SECTION CARD */
+.sec-card{background:var(--surf);border:1px solid var(--bdl);border-radius:var(--r);margin-bottom:12px;box-shadow:var(--sh-sm);overflow:hidden;transition:box-shadow .2s}
+.sec-card:hover{box-shadow:var(--sh-md)}
+.sec-hdr{display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;user-select:none;transition:background .15s;border-bottom:1px solid transparent}
+.sec-hdr:hover{background:var(--surf3)}
+.sec-hdr.open{border-bottom-color:var(--bdl);background:var(--surf3)}
+.sec-badge{width:32px;height:32px;border-radius:10px;background:var(--g800);background-image:linear-gradient(135deg,var(--g700),var(--g900));color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 2px 6px rgba(13,59,42,.25)}
+.sec-info{flex:1;min-width:0}
+.sec-title{font-size:14px;font-weight:600;color:var(--t700)}
+.sec-meta{font-size:11px;color:var(--t400);margin-top:3px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pri-pill{display:inline-flex;align-items:center;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:600;white-space:nowrap}
+.pri-urgent{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca}
+.pri-high{background:#fffbeb;color:#92400e;border:1px solid #fde68a}
+.pri-medium{background:var(--g50);color:var(--g700);border:1px solid var(--g200)}
+.sec-prog{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.sec-bar-track{width:90px;height:6px;background:var(--g100);border-radius:3px;overflow:hidden}
+.sec-bar-fill{height:100%;background:linear-gradient(90deg,var(--g400),var(--g600));border-radius:3px;transition:width .4s}
+.sec-pct{font-size:12px;font-weight:700;color:var(--g700);min-width:34px;text-align:left;font-variant-numeric:tabular-nums}
+.chev{width:26px;height:26px;border-radius:8px;background:var(--surf3);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--t400);font-size:11px;transition:all .2s}
+.sec-hdr:hover .chev{background:var(--g100);color:var(--g700)}
+.chev.open{transform:rotate(180deg);background:var(--g100);color:var(--g700)}
+
+/* ACTION BUTTONS */
+.sec-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.action-btn{display:inline-flex;align-items:center;gap:4px;padding:5px 11px;border-radius:7px;font-size:11px;font-family:var(--font);font-weight:500;cursor:pointer;border:1px solid var(--bd);background:var(--surf);color:var(--t500);transition:all .15s;white-space:nowrap}
+.action-btn:hover{background:var(--g50);border-color:var(--g400);color:var(--g700)}
+.action-btn.upload-btn{border-color:var(--gold4);color:var(--gold6);background:var(--gold0)}
+.action-btn.upload-btn:hover{background:var(--gold1)}
+input[type=file].hidden-input{display:none}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(13,59,42,.45);z-index:500;display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(4px)}
+.modal-overlay.show{display:flex}
+.modal-box{background:var(--surf);border-radius:var(--r);padding:26px 26px 20px;width:100%;max-width:620px;max-height:90vh;overflow-y:auto;box-shadow:var(--sh-lg);direction:rtl}
+.modal-title{font-size:15px;font-weight:700;color:var(--t700);margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid var(--bdl);display:flex;align-items:center;gap:10px}
+.modal-icon{width:32px;height:32px;border-radius:10px;background:var(--g100);display:flex;align-items:center;justify-content:center;font-size:15px}
+.field-group{margin-bottom:14px}
+.field-label{font-size:11px;font-weight:600;color:var(--t500);text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px}
+.field-input{width:100%;border:1px solid var(--bd);border-radius:var(--rxs);padding:8px 11px;font-family:var(--font);font-size:13px;color:var(--t700);background:var(--surf);outline:none;direction:rtl;transition:border-color .2s}
+.field-input:focus{border-color:var(--g500);box-shadow:0 0 0 3px rgba(46,148,112,.12)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.task-edit-row{display:flex;align-items:center;gap:7px;margin-bottom:7px}
+.task-edit-inp{flex:1;border:1px solid var(--bd);border-radius:var(--rxs);padding:7px 10px;font-family:var(--font);font-size:13px;color:var(--t700);direction:rtl;outline:none;transition:border-color .2s;background:var(--surf)}
+.task-edit-inp:focus{border-color:var(--g500);box-shadow:0 0 0 3px rgba(46,148,112,.10)}
+.del-btn{width:28px;height:28px;border-radius:6px;border:1px solid #fecaca;background:#fef2f2;color:#b91c1c;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;transition:all .15s}
+.del-btn:hover{background:#fee2e2}
+.add-task-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:var(--rxs);border:1px dashed var(--g400);background:var(--g50);color:var(--g700);font-family:var(--font);font-size:12px;font-weight:500;cursor:pointer;transition:all .15s;margin-top:2px}
+.add-task-btn:hover{background:var(--g100)}
+.modal-footer{display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding-top:14px;border-top:1px solid var(--bdl);gap:10px}
+.btn-cancel{padding:8px 18px;border-radius:var(--rxs);border:1px solid var(--bd);background:var(--surf);color:var(--t500);font-family:var(--font);font-size:13px;font-weight:500;cursor:pointer;transition:all .15s}
+.btn-cancel:hover{background:var(--surf3)}
+.btn-save{padding:8px 22px;border-radius:var(--rxs);border:none;background:var(--g800);color:#fff;font-family:var(--font);font-size:13px;font-weight:600;cursor:pointer;transition:all .15s}
+.btn-save:hover{background:var(--g700)}
+
+/* TASKS */
+.tasks-body{display:none}.tasks-body.open{display:block}
+.task-row{display:flex;align-items:flex-start;gap:10px;padding:11px 18px;border-bottom:1px solid var(--bdl);transition:background .15s}
+.task-row:last-child{border-bottom:none}
+.task-row:hover{background:var(--surf2)}
+.task-check{width:20px;height:20px;border-radius:6px;border:2px solid var(--g300);background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;transition:all .2s}
+.task-check:hover{border-color:var(--g600);background:var(--g50)}
+.task-check.checked{background:var(--g700);border-color:var(--g700)}
+.task-check.checked::after{content:'✓';color:#fff;font-size:11px;font-weight:700}
+.task-content{flex:1;min-width:0}
+.task-text{font-size:13px;color:var(--t700);line-height:1.5;transition:all .2s}
+.task-text.done{text-decoration:line-through;color:var(--t300)}
+.task-note-disp{font-size:11px;color:var(--t300);margin-top:2px}
+.task-controls{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.status-sel{font-family:var(--font);font-size:11px;border:1px solid var(--bd);border-radius:var(--rxs);padding:4px 7px;background:#fff;color:var(--t700);cursor:pointer;direction:rtl;outline:none;transition:border-color .2s}
+.status-sel:hover{border-color:var(--g400)}
+.status-sel:focus{border-color:var(--g600);box-shadow:0 0 0 3px rgba(46,148,112,.12)}
+.sbadge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:20px;font-size:10px;font-weight:600;white-space:nowrap}
+.sb-done{background:var(--g50);color:var(--g700);border:1px solid var(--g200)}
+.sb-inprog{background:#fffbeb;color:#92400e;border:1px solid #fde68a}
+.sb-pending{background:var(--surf3);color:var(--t400);border:1px solid var(--bdl)}
+.sb-urgent{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca}
+.note-inp{border:none;background:transparent;font-family:var(--font);font-size:11px;color:var(--t400);direction:rtl;outline:none;width:110px;padding:2px 0}
+.note-inp::placeholder{color:var(--t300)}
+.note-inp:focus{color:var(--t700)}
+
+/* FILES ZONE */
+.files-zone{padding:10px 18px 14px;background:var(--surf2);border-top:1px solid var(--bdl)}
+.files-label{font-size:10px;font-weight:600;color:var(--t400);text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.file-list{display:flex;flex-direction:column;gap:6px;margin-bottom:8px}
+.file-item{display:flex;align-items:center;gap:8px;padding:7px 10px;background:var(--surf);border:1px solid var(--bd);border-radius:var(--rxs);transition:border-color .15s}
+.file-item:hover{border-color:var(--g400)}
+.file-icon{font-size:18px;flex-shrink:0}
+.file-name{flex:1;font-size:12px;color:var(--t700);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr;text-align:right}
+.file-size{font-size:10px;color:var(--t400);flex-shrink:0;direction:ltr}
+.file-btns{display:flex;gap:5px;flex-shrink:0}
+.file-btn{display:inline-flex;align-items:center;gap:3px;padding:3px 8px;border-radius:5px;font-size:10px;font-family:var(--font);font-weight:500;cursor:pointer;border:1px solid var(--bd);background:var(--surf);color:var(--t500);transition:all .15s;text-decoration:none}
+.file-btn.dl{border-color:var(--g400);color:var(--g700);background:var(--g50)}.file-btn.dl:hover{background:var(--g100)}
+.file-btn.open-btn{border-color:#60a5fa;color:#1d4ed8;background:#eff6ff}.file-btn.open-btn:hover{background:#dbeafe}
+.file-btn.rm{border-color:#fecaca;color:#b91c1c;background:#fef2f2}.file-btn.rm:hover{background:#fee2e2}
+.drop-zone{border:2px dashed var(--g300);border-radius:var(--rxs);padding:14px;text-align:center;cursor:pointer;transition:all .2s;color:var(--t400);font-size:12px;background:var(--surf)}
+.drop-zone:hover,.drop-zone.drag-over{border-color:var(--g500);background:var(--g50);color:var(--g700)}
+.drop-zone-icon{font-size:20px;margin-bottom:4px}
+
+/* REPORT */
+.rep-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+.rep-card{background:var(--surf);border:1px solid var(--bdl);border-radius:var(--r);padding:18px 20px;box-shadow:var(--sh-sm)}
+.rep-card.full{grid-column:1/-1}
+.rc-title{font-size:11px;font-weight:600;color:var(--t500);text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--bdl);display:flex;align-items:center;gap:8px}
+.rc-ico{width:26px;height:26px;border-radius:8px;background:var(--g100);color:var(--g700);display:flex;align-items:center;justify-content:center;font-size:12px}
+.rep-table{width:100%;border-collapse:collapse;font-size:12px}
+.rep-table th{text-align:right;padding:7px 9px;color:var(--t400);font-weight:500;font-size:10px;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--bd)}
+.rep-table td{padding:9px 9px;border-bottom:1px solid var(--bdl);vertical-align:middle}
+.rep-table tr:last-child td{border-bottom:none}
+.rep-table tr:hover td{background:var(--surf2)}
+.mini-bar-w{display:flex;align-items:center;gap:7px}
+.mini-bar{width:65px;height:5px;background:var(--g100);border-radius:3px;overflow:hidden}
+.mini-fill{height:100%;background:var(--g500);border-radius:3px}
+
+/* TIMELINE */
+.tl-wrap{background:var(--surf);border:1px solid var(--bdl);border-radius:var(--r);padding:24px 28px;box-shadow:var(--sh-sm)}
+.tl-item{display:flex;gap:16px;padding-bottom:22px}
+.tl-item:last-child{padding-bottom:0}.tl-item:last-child .tl-line{display:none}
+.tl-left{display:flex;flex-direction:column;align-items:center;flex-shrink:0}
+.tl-dot{width:34px;height:34px;border-radius:50%;background:#fff;border:2px solid var(--bd);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--t400);z-index:1;transition:all .3s}
+.tl-dot.done{background:var(--g700);border-color:var(--g700);color:#fff}
+.tl-dot.prog{background:var(--gold1);border-color:var(--gold4);color:var(--gold6)}
+.tl-line{width:2px;flex:1;background:var(--bdl);margin-top:4px;min-height:18px}
+.tl-content{flex:1;padding-top:5px}
+.tl-title{font-size:14px;font-weight:600;color:var(--t700);margin-bottom:4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tl-week-pill{font-size:11px;color:var(--t300);font-weight:400;background:var(--surf3);padding:2px 8px;border-radius:20px;border:1px solid var(--bdl)}
+.tl-bar-row{display:flex;align-items:center;gap:9px;margin-top:5px}
+.tl-bar{flex:1;height:6px;background:var(--g100);border-radius:3px;overflow:hidden}
+.tl-fill{height:100%;background:var(--g500);border-radius:3px;transition:width .4s}
+.tl-pct{font-size:12px;font-weight:600;color:var(--g700);min-width:32px;font-variant-numeric:tabular-nums}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--g900);color:#fff;padding:10px 20px;border-radius:30px;font-size:13px;font-family:var(--font);box-shadow:var(--sh-lg);transition:transform .3s cubic-bezier(.4,0,.2,1);z-index:1000;white-space:nowrap}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+/* NOTICE */
+.notice{background:var(--gold0);border:1px solid var(--gold3);border-radius:var(--rs);padding:10px 14px;font-size:12px;color:var(--gold6);margin-bottom:18px;display:flex;align-items:center;gap:8px}
+
+@media(max-width:768px){.hdr-inner{padding:10px 14px}.hdr-center{display:none}.main{padding:14px 10px}.stats-grid{grid-template-columns:repeat(3,1fr)}.rep-grid{grid-template-columns:1fr}.nav-tabs{padding:0 12px}.overall-card{flex-direction:column;align-items:flex-start}.sec-bar-track{width:60px}.sec-actions{display:none}}
+@media print{.header{position:relative}.nav-tabs{display:none}.panel{display:block!important}.tasks-body{display:block!important}}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="hdr-inner">
+    <div class="logo-block">
+      <div class="logo-emblem">
+        <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
+          <ellipse cx="18" cy="23" rx="7" ry="9" fill="rgba(255,255,255,.85)"/>
+          <path d="M18 14 C18 14 12 9 12 5 C12 5 15 7 18 7 C21 7 24 5 24 5 C24 9 18 14 18 14Z" fill="rgba(255,255,255,.6)"/>
+          <line x1="18" y1="14" x2="18" y2="23" stroke="rgba(255,255,255,.4)" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div>
+        <div class="logo-ar">لوليفو</div>
+        <div class="logo-en">L'OLIVO</div>
+      </div>
+    </div>
+    <div class="hdr-center">
+      <div class="hdr-title">لوحة متابعة مشروع الموارد البشرية</div>
+      <div class="hdr-sub">HR Readiness Project Tracker</div>
+    </div>
+    <div class="hdr-meta">
+      <div class="hdr-date" id="hdr-date"></div>
+      <div class="hdr-sync"><span class="sync-dot"></span><span>يتم الحفظ تلقائياً</span></div>
+    </div>
+  </div>
+  <nav class="nav-tabs">
+    <div class="nav-tab active" onclick="switchTab('tracker',this)">📋 متابعة المهام</div>
+    <div class="nav-tab" onclick="switchTab('report',this)">📊 تقرير الإنجاز</div>
+    <div class="nav-tab" onclick="switchTab('timeline',this)">🗓 الجدول الزمني</div>
+  </nav>
+</header>
+
+<!-- EDIT MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModalOut(event)">
+  <div class="modal-box">
+    <div class="modal-title">
+      <div class="modal-icon">✏️</div>
+      <span id="modal-heading">تعديل المحور</span>
+    </div>
+    <div class="field-group">
+      <div class="field-label">عنوان المحور</div>
+      <input class="field-input" id="ed-title" type="text" dir="rtl">
+    </div>
+    <div class="field-group two-col">
+      <div>
+        <div class="field-label">الأولوية</div>
+        <select class="field-input" id="ed-priority">
+          <option value="urgent">عاجل 🔴</option>
+          <option value="high">مرتفع 🟡</option>
+          <option value="medium">متوسط 🟢</option>
+        </select>
+      </div>
+      <div>
+        <div class="field-label">الإطار الزمني</div>
+        <input class="field-input" id="ed-week" type="text" dir="rtl" placeholder="مثال: الأسبوع الثاني">
+      </div>
+    </div>
+    <div class="field-group">
+      <div class="field-label">المهام</div>
+      <div id="ed-tasks-list"></div>
+      <button class="add-task-btn" onclick="addTaskField()">➕ إضافة مهمة جديدة</button>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal()">إلغاء</button>
+      <button class="btn-save" onclick="saveEdits()">💾 حفظ التعديلات</button>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- TRACKER -->
+<div class="panel active" id="panel-tracker">
+  <div class="notice">⭐ اضغط <strong>✏️ تعديل</strong> لتغيير عنوان أي محور أو مهمة أو الإطار الزمني. اضغط <strong>📎 رفع ملف</strong> لإرفاق ملفات قابلة للتنزيل والفتح.</div>
+
+  <div class="overall-card">
+    <div class="overall-ring" id="ring">
+      <span class="overall-pct-num" id="ov-pct">0%</span>
+    </div>
+    <div class="overall-right">
+      <div class="overall-title">نسبة الإنجاز الإجمالية للمشروع</div>
+      <div class="overall-track"><div class="overall-fill" id="ov-bar"></div></div>
+      <div class="overall-sub">
+        <span id="ov-done">0 مهمة مكتملة</span>
+        <span id="ov-total">من إجمالي 0</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-num" id="s-total">0</div><div class="stat-label">إجمالي المهام</div></div>
+    <div class="stat-card"><div class="stat-num" id="s-done">0</div><div class="stat-label">مكتملة ✓</div></div>
+    <div class="stat-card gold"><div class="stat-num" id="s-prog">0</div><div class="stat-label">قيد التنفيذ</div></div>
+    <div class="stat-card red"><div class="stat-num" id="s-urgent">0</div><div class="stat-label">عاجلة 🔴</div></div>
+    <div class="stat-card blue"><div class="stat-num" id="s-secs">0</div><div class="stat-label">محاور</div></div>
+  </div>
+
+  <div id="sections-root"></div>
+</div>
+
+<!-- REPORT -->
+<div class="panel" id="panel-report">
+  <div class="rep-grid">
+    <div class="rep-card full">
+      <div class="rc-title"><div class="rc-ico">📈</div>ملخص الإنجاز حسب المحور</div>
+      <table class="rep-table">
+        <thead><tr><th>المحور</th><th>المهام</th><th>مكتملة</th><th>نسبة التقدم</th><th>الأولوية</th><th>الإطار الزمني</th></tr></thead>
+        <tbody id="rep-tbody"></tbody>
+      </table>
+    </div>
+    <div class="rep-card">
+      <div class="rc-title"><div class="rc-ico">🔴</div>المهام العاجلة</div>
+      <div id="rep-urgent"></div>
+    </div>
+    <div class="rep-card">
+      <div class="rc-title"><div class="rc-ico">🟡</div>قيد التنفيذ</div>
+      <div id="rep-inprog"></div>
+    </div>
+  </div>
+</div>
+
+<!-- TIMELINE -->
+<div class="panel" id="panel-timeline">
+  <div class="tl-wrap">
+    <div class="rc-title" style="margin-bottom:22px"><div class="rc-ico">📅</div>خطة التنفيذ التسلسلية</div>
+    <div id="tl-root"></div>
+  </div>
+</div>
+
+</div>
+<div class="toast" id="toast">💾 تم الحفظ</div>
+
+<script>
+// ── DEFAULT DATA ──────────────────────────────────────────
+const DEFAULT_SECTIONS=[
+  {id:'s01',num:'١',title:'الوضع الحالي — المنصات الحكومية',priority:'urgent',week:'الأسبوع الأول',
+   tasks:[{id:'t01a',text:'مراجعة جميع المنصات الحكومية لتحديد مستوى الامتثال'},{id:'t01b',text:'حصر المخالفات والفجوات التشغيلية إن وجدت'},{id:'t01c',text:'تحديد الأولويات العاجلة لمعالجة مخاطر الامتثال والغرامات المحتملة'}]},
+  {id:'s02',num:'٢',title:'المخالفات والغرامات',priority:'urgent',week:'الأسبوع الأول – الثاني',
+   tasks:[{id:'t02a',text:'مراجعة جميع الغرامات والمخالفات الحالية والمحتملة'},{id:'t02b',text:'توضيح سبب كل مخالفة بشكل فردي'},{id:'t02c',text:'إعداد خطة معالجة فورية لكل حالة'},{id:'t02d',text:'وضع إجراءات وقائية لتجنب تكرار المخالفات مستقبلاً'}]},
+  {id:'s03',num:'٣',title:'نظام "مينا"',priority:'high',week:'الأسبوع الثاني',
+   tasks:[{id:'t03a',text:'استكمال وتفعيل بيانات الموظفين والرواتب والحضور'},{id:'t03b',text:'تفعيل الإجازات والتنبيهات والوثائق'},{id:'t03c',text:'التأكد من جاهزية التشغيل الكامل للنظام'},{id:'t03d',text:'تزويد الإدارة بصلاحيات الإشراف الكاملة'}]},
+  {id:'s04',num:'٤',title:'بيانات الموظفين',priority:'high',week:'الأسبوع الثاني – الثالث',
+   tasks:[{id:'t04a',text:'مراجعة شاملة لبيانات الموظفين بعد التشغيل'},{id:'t04b',text:'معالجة الأخطاء والنواقص في البيانات'},{id:'t04c',text:'ضمان التوافق مع متطلبات الجهات الحكومية'}]},
+  {id:'s05',num:'٥',title:'التوطين والسعودة',priority:'high',week:'الأسبوع الثالث',
+   tasks:[{id:'t05a',text:'تحليل الوضع الحالي لنسبة التوطين'},{id:'t05b',text:'تحديد فرص التحسين والامتثال'},{id:'t05c',text:'إعداد توصيات لتطوير ملف السعودة'}]},
+  {id:'s06',num:'٦',title:'التأمين الطبي',priority:'medium',week:'الأسبوع الثالث',
+   tasks:[{id:'t06a',text:'مراجعة الامتثال والتغطيات والتكاليف'},{id:'t06b',text:'تحديد الفجوات التنظيمية والمالية'}]},
+  {id:'s07',num:'٧',title:'الهيكل التنظيمي',priority:'medium',week:'الأسبوع الرابع',
+   tasks:[{id:'t07a',text:'مراجعة الهيكل التنظيمي الحالي'},{id:'t07b',text:'تحديد الوظائف المناسبة للسعودة'},{id:'t07c',text:'مراجعة سلم الرواتب حسب المسميات والجنسيات'},{id:'t07d',text:'تقديم توصيات تشغيلية واستراتيجية'}]},
+  {id:'s08',num:'٨',title:'السياسات والأنظمة',priority:'medium',week:'الأسبوع الرابع',
+   tasks:[{id:'t08a',text:'سياسة الحضور والانصراف'},{id:'t08b',text:'سياسة الجزاءات والتأديب'},{id:'t08c',text:'سياسة السفر والإجازات'},{id:'t08d',text:'سياسة إنهاء الخدمات'}]},
+  {id:'s09',num:'٩',title:'العقود والمواءمة',priority:'medium',week:'الأسبوع الخامس',
+   tasks:[{id:'t09a',text:'مراجعة عقود موظفي الجمعية الخيرية وتقييم المخاطر والفائدة'},{id:'t09b',text:'مراجعة وضع شهادة "مواءمة" ومتطلباتها'}]},
+  {id:'s10',num:'١٠',title:'جاهزية الموارد البشرية الشاملة',priority:'medium',week:'الأسبوع الخامس – السادس',
+   tasks:[{id:'t10a',text:'جاهزية الأنظمة والبنية التحتية الرقمية'},{id:'t10b',text:'اكتمال وتوثيق جميع السياسات'},{id:'t10c',text:'استيفاء ملفات الموظفين بالكامل'},{id:'t10d',text:'الامتثال الكامل للجهات الحكومية'},{id:'t10e',text:'إعداد منظومة التقارير الدورية المستمرة'}]},
+];
+
+// ── CONSTANTS ─────────────────────────────────────────────
+const SK='lolivo_hr_v5',SKS='lolivo_secs_v5',SKF='lolivo_files_v5';
+const PRI_AR={urgent:'عاجل',high:'مرتفع',medium:'متوسط'};
+const PRI_CLS={urgent:'pri-urgent',high:'pri-high',medium:'pri-medium'};
+const ST_AR={done:'مكتمل',inprog:'قيد التنفيذ',pending:'لم يبدأ',urgent:'عاجل'};
+const ST_CLS={done:'sb-done',inprog:'sb-inprog',pending:'sb-pending',urgent:'sb-urgent'};
+const FICONS={pdf:'📄',doc:'📝',docx:'📝',xls:'📊',xlsx:'📊',ppt:'📑',pptx:'📑',jpg:'🖼',jpeg:'🖼',png:'🖼',gif:'🖼',zip:'🗜',rar:'🗜',mp4:'🎬',mp3:'🎵',default:'📎'};
+
+// ── STATE ─────────────────────────────────────────────────
+let SECTIONS=[], taskState={}, fileStore={}, openMap={}, editingSid=null;
+function ts(tid){return taskState[tid]||{checked:false,status:'pending',note:''}}
+
+// ── PERSISTENCE ───────────────────────────────────────────
+function loadAll(){
+  try{const s=localStorage.getItem(SK);if(s)taskState=JSON.parse(s)}catch(e){}
+  try{const s=localStorage.getItem(SKS);SECTIONS=s?JSON.parse(s):JSON.parse(JSON.stringify(DEFAULT_SECTIONS))}catch(e){SECTIONS=JSON.parse(JSON.stringify(DEFAULT_SECTIONS))}
+  try{const f=localStorage.getItem(SKF);if(f)fileStore=JSON.parse(f)}catch(e){}
+}
+let svT;
+function saveAll(){
+  clearTimeout(svT);svT=setTimeout(()=>{
+    try{localStorage.setItem(SK,JSON.stringify(taskState))}catch(e){}
+    try{localStorage.setItem(SKS,JSON.stringify(SECTIONS))}catch(e){}
+    try{localStorage.setItem(SKF,JSON.stringify(fileStore))}catch(e){}
+    showToast('💾 تم الحفظ');
+  },350);
+}
+
+// ── UTILS ─────────────────────────────────────────────────
+function esc(s){return(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function fmtSz(b){return b<1024?b+'B':b<1048576?(b/1024).toFixed(1)+'KB':(b/1048576).toFixed(1)+'MB'}
+function fIcon(name){const e=(name||'').split('.').pop().toLowerCase();return FICONS[e]||FICONS.default}
+function calcSec(sec){const tot=sec.tasks.length,dn=sec.tasks.filter(t=>ts(t.id).checked).length;return{total:tot,done:dn,pct:tot?Math.round(dn/tot*100):0}}
+function calcAll(){let tot=0,dn=0,ip=0,ur=0;SECTIONS.forEach(s=>s.tasks.forEach(t=>{tot++;const x=ts(t.id);if(x.checked||x.status==='done')dn++;if(x.status==='inprog')ip++;if(x.status==='urgent')ur++;}));return{total:tot,done:dn,inprog:ip,urgent:ur,pct:tot?Math.round(dn/tot*100):0}}
+function findSec(tid){return SECTIONS.find(s=>s.tasks.some(t=>t.id===tid))}
+
+// ── RENDER ────────────────────────────────────────────────
+function renderAll(){renderSections();updateMetrics();renderReport();renderTimeline()}
+
+function renderSections(){
+  const root=document.getElementById('sections-root');
+  root.innerHTML='';
+  SECTIONS.forEach(sec=>{
+    const{total,done,pct}=calcSec(sec);
+    const isOpen=openMap[sec.id]!==false;
+    const files=fileStore[sec.id]||[];
+
+    const card=document.createElement('div');
+    card.className='sec-card';card.id='sc-'+sec.id;
+
+    // hidden file input
+    const fi=document.createElement('input');
+    fi.type='file';fi.multiple=true;fi.className='hidden-input';fi.id='fi-'+sec.id;
+    fi.onchange=e=>handleFiles(sec.id,e.target.files);
+    card.appendChild(fi);
+
+    const inner=document.createElement('div');
+    inner.innerHTML=`
+      <div class="sec-hdr${isOpen?' open':''}" id="sh-${sec.id}">
+        <div class="sec-badge" onclick="toggleSec('${sec.id}')">${esc(sec.num)}</div>
+        <div class="sec-info" onclick="toggleSec('${sec.id}')">
+          <div class="sec-title">${esc(sec.title)}</div>
+          <div class="sec-meta" id="sm-${sec.id}">
+            <span class="pri-pill ${PRI_CLS[sec.priority]}">${PRI_AR[sec.priority]}</span>
+            <span>🕐 ${esc(sec.week)}</span>
+            <span>${done}/${total} مهمة</span>
+            ${files.length?`<span>📎 ${files.length} ملف</span>`:''}
+          </div>
+        </div>
+        <div class="sec-prog" onclick="toggleSec('${sec.id}')">
+          <div class="sec-bar-track"><div class="sec-bar-fill" id="sb-${sec.id}" style="width:${pct}%"></div></div>
+          <span class="sec-pct" id="sp-${sec.id}">${pct}%</span>
+        </div>
+        <div class="sec-actions">
+          <button class="action-btn edit-btn" onclick="openEdit('${sec.id}')">✏️ تعديل</button>
+          <button class="action-btn upload-btn" onclick="document.getElementById('fi-${sec.id}').click()">📎 رفع ملف</button>
+        </div>
+        <div class="chev${isOpen?' open':''}" onclick="toggleSec('${sec.id}')">▾</div>
+      </div>
+      <div class="tasks-body${isOpen?' open':''}" id="tb-${sec.id}">
+        ${sec.tasks.map(t=>renderTask(t)).join('')}
+        ${renderFZ(sec.id)}
+      </div>`;
+    card.appendChild(inner);
+    root.appendChild(card);
+
+    wireDZ(card,sec.id);
+  });
+}
+
+function renderTask(t){
+  const s=ts(t.id);
+  return`<div class="task-row" id="tr-${t.id}">
+    <div class="task-check${s.checked?' checked':''}" onclick="toggleCheck('${t.id}')"></div>
+    <div class="task-content">
+      <div class="task-text${s.checked?' done':''}">${esc(t.text)}</div>
+      ${s.note?`<div class="task-note-disp">${esc(s.note)}</div>`:''}
+    </div>
+    <div class="task-controls">
+      <input class="note-inp" type="text" placeholder="ملاحظة..." value="${esc(s.note||'')}"
+        onchange="updateNote('${t.id}',this.value)" onclick="this.select()">
+      <select class="status-sel" onchange="changeStatus('${t.id}',this.value)">
+        <option value="pending"${s.status==='pending'?' selected':''}>لم يبدأ</option>
+        <option value="inprog"${s.status==='inprog'?' selected':''}>قيد التنفيذ</option>
+        <option value="done"${s.status==='done'?' selected':''}>مكتمل ✓</option>
+        <option value="urgent"${s.status==='urgent'?' selected':''}>عاجل 🔴</option>
+      </select>
+      <span class="sbadge ${ST_CLS[s.status]}">${ST_AR[s.status]}</span>
+    </div>
+  </div>`
+}
+
+function renderFZ(sid){
+  const files=fileStore[sid]||[];
+  const items=files.map((f,i)=>`
+    <div class="file-item">
+      <span class="file-icon">${fIcon(f.name)}</span>
+      <span class="file-name" title="${esc(f.name)}">${esc(f.name)}</span>
+      <span class="file-size">${fmtSz(f.size)}</span>
+      <div class="file-btns">
+        <a class="file-btn dl" href="${f.dataUrl}" download="${esc(f.name)}">⬇ تنزيل</a>
+        <a class="file-btn open-btn" href="${f.dataUrl}" target="_blank" rel="noopener">👁 فتح</a>
+        <button class="file-btn rm" onclick="removeFile('${sid}',${i})">✕ حذف</button>
+      </div>
+    </div>`).join('');
+  return`<div class="files-zone" id="fz-${sid}">
+    <div class="files-label">📎 الملفات المرفقة</div>
+    <div class="file-list">${items}</div>
+    <div class="drop-zone" id="dz-${sid}">
+      <div class="drop-zone-icon">📂</div>
+      اسحب الملفات هنا أو اضغط للاختيار
+    </div>
+  </div>`
+}
+
+function wireDZ(card,sid){
+  const dz=card.querySelector('#dz-'+sid);
+  if(!dz)return;
+  dz.ondragover=e=>{e.preventDefault();dz.classList.add('drag-over')};
+  dz.ondragleave=()=>dz.classList.remove('drag-over');
+  dz.ondrop=e=>{e.preventDefault();dz.classList.remove('drag-over');handleFiles(sid,e.dataTransfer.files)};
+  dz.onclick=()=>document.getElementById('fi-'+sid).click();
+}
+
+// ── FILES ─────────────────────────────────────────────────
+function handleFiles(sid,files){
+  if(!files||!files.length)return;
+  if(!fileStore[sid])fileStore[sid]=[];
+  let pending=files.length;
+  Array.from(files).forEach(file=>{
+    const reader=new FileReader();
+    reader.onload=e=>{
+      fileStore[sid].push({name:file.name,size:file.size,type:file.type,dataUrl:e.target.result});
+      if(--pending===0){saveAll();refreshFZ(sid);updateSecMeta(findSec(sid));showToast(`📎 تم رفع ${files.length} ملف`)}
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function removeFile(sid,idx){
+  if(!fileStore[sid])return;
+  fileStore[sid].splice(idx,1);
+  saveAll();refreshFZ(sid);updateSecMeta(findSec(sid));
+}
+
+function refreshFZ(sid){
+  const fz=document.getElementById('fz-'+sid);
+  if(!fz)return;
+  const tmp=document.createElement('div');
+  tmp.innerHTML=renderFZ(sid);
+  const nw=tmp.firstElementChild;
+  fz.replaceWith(nw);
+  // rewire
+  const dz=nw.querySelector('#dz-'+sid);
+  if(dz){
+    dz.ondragover=e=>{e.preventDefault();dz.classList.add('drag-over')};
+    dz.ondragleave=()=>dz.classList.remove('drag-over');
+    dz.ondrop=e=>{e.preventDefault();dz.classList.remove('drag-over');handleFiles(sid,e.dataTransfer.files)};
+    dz.onclick=()=>document.getElementById('fi-'+sid).click();
+  }
+}
+
+function updateSecMeta(sec){
+  if(!sec)return;
+  const files=fileStore[sec.id]||[];
+  const{total,done}=calcSec(sec);
+  const el=document.getElementById('sm-'+sec.id);
+  if(el)el.innerHTML=`
+    <span class="pri-pill ${PRI_CLS[sec.priority]}">${PRI_AR[sec.priority]}</span>
+    <span>🕐 ${esc(sec.week)}</span>
+    <span>${done}/${total} مهمة</span>
+    ${files.length?`<span>📎 ${files.length} ملف</span>`:''}`;
+}
+
+// ── EDIT MODAL ────────────────────────────────────────────
+function openEdit(sid){
+  editingSid=sid;
+  const sec=SECTIONS.find(s=>s.id===sid);if(!sec)return;
+  document.getElementById('modal-heading').textContent='تعديل المحور '+sec.num;
+  document.getElementById('ed-title').value=sec.title;
+  document.getElementById('ed-priority').value=sec.priority;
+  document.getElementById('ed-week').value=sec.week;
+  const list=document.getElementById('ed-tasks-list');
+  list.innerHTML='';
+  sec.tasks.forEach((t,i)=>{
+    const row=document.createElement('div');row.className='task-edit-row';
+    row.innerHTML=`<input class="task-edit-inp" type="text" value="${esc(t.text)}" dir="rtl" placeholder="نص المهمة"><button class="del-btn" onclick="this.closest('.task-edit-row').remove()" title="حذف">✕</button>`;
+    list.appendChild(row);
+  });
+  document.getElementById('modal').classList.add('show');
+}
+function closeModal(){document.getElementById('modal').classList.remove('show');editingSid=null}
+function closeModalOut(e){if(e.target===document.getElementById('modal'))closeModal()}
+function addTaskField(){
+  const list=document.getElementById('ed-tasks-list');
+  const row=document.createElement('div');row.className='task-edit-row';
+  row.innerHTML=`<input class="task-edit-inp" type="text" value="" dir="rtl" placeholder="نص المهمة الجديدة"><button class="del-btn" onclick="this.closest('.task-edit-row').remove()">✕</button>`;
+  list.appendChild(row);row.querySelector('input').focus();
+}
+function saveEdits(){
+  if(!editingSid)return;
+  const sec=SECTIONS.find(s=>s.id===editingSid);if(!sec)return;
+  sec.title=document.getElementById('ed-title').value.trim()||sec.title;
+  sec.priority=document.getElementById('ed-priority').value;
+  sec.week=document.getElementById('ed-week').value.trim()||sec.week;
+  const inputs=document.querySelectorAll('#ed-tasks-list .task-edit-inp');
+  const old=sec.tasks;sec.tasks=[];
+  inputs.forEach((inp,i)=>{
+    const text=inp.value.trim();if(!text)return;
+    const ot=old[i];
+    sec.tasks.push({id:ot?ot.id:(editingSid+'_t'+Date.now()+'_'+i),text});
+  });
+  saveAll();closeModal();renderAll();showToast('✅ تم حفظ التعديلات');
+}
+
+// ── TASK INTERACTIONS ─────────────────────────────────────
+function toggleSec(sid){
+  openMap[sid]=(openMap[sid]===false)?true:false;
+  const body=document.getElementById('tb-'+sid);
+  const hdr=document.getElementById('sh-'+sid);
+  const chev=document.querySelector(`#sc-${sid} .chev`);
+  const isOpen=openMap[sid]!==false;
+  if(body)body.classList.toggle('open',isOpen);
+  if(hdr)hdr.classList.toggle('open',isOpen);
+  if(chev)chev.classList.toggle('open',isOpen);
+}
+function toggleCheck(tid){
+  if(!taskState[tid])taskState[tid]={checked:false,status:'pending',note:''};
+  taskState[tid].checked=!taskState[tid].checked;
+  taskState[tid].status=taskState[tid].checked?'done':'pending';
+  saveAll();rerenderTask(tid);updateSecBar(findSec(tid));updateMetrics();renderReport();renderTimeline();
+}
+function changeStatus(tid,val){
+  if(!taskState[tid])taskState[tid]={checked:false,status:'pending',note:''};
+  taskState[tid].status=val;taskState[tid].checked=(val==='done');
+  saveAll();rerenderTask(tid);updateSecBar(findSec(tid));updateMetrics();renderReport();renderTimeline();
+}
+function updateNote(tid,val){
+  if(!taskState[tid])taskState[tid]={checked:false,status:'pending',note:''};
+  taskState[tid].note=val;saveAll();
+}
+function rerenderTask(tid){
+  const sec=findSec(tid);const task=sec?.tasks.find(t=>t.id===tid);if(!task)return;
+  const row=document.getElementById('tr-'+tid);
+  if(row){const tmp=document.createElement('div');tmp.innerHTML=renderTask(task);row.replaceWith(tmp.firstElementChild)}
+}
+function updateSecBar(sec){
+  if(!sec)return;
+  const{total,done,pct}=calcSec(sec);
+  const fill=document.getElementById('sb-'+sec.id);
+  const pctEl=document.getElementById('sp-'+sec.id);
+  if(fill)fill.style.width=pct+'%';
+  if(pctEl)pctEl.textContent=pct+'%';
+  updateSecMeta(sec);
+}
+
+// ── METRICS ───────────────────────────────────────────────
+function updateMetrics(){
+  const{total,done,inprog,urgent,pct}=calcAll();
+  document.getElementById('s-total').textContent=total;
+  document.getElementById('s-done').textContent=done;
+  document.getElementById('s-prog').textContent=inprog;
+  document.getElementById('s-urgent').textContent=urgent;
+  document.getElementById('s-secs').textContent=SECTIONS.length;
+  document.getElementById('ov-bar').style.width=pct+'%';
+  document.getElementById('ov-pct').textContent=pct+'%';
+  document.getElementById('ring').style.background=`conic-gradient(var(--g500) ${pct*3.6}deg,var(--surf3) ${pct*3.6}deg)`;
+  document.getElementById('ov-done').textContent=done+' مهمة مكتملة';
+  document.getElementById('ov-total').textContent='من إجمالي '+total;
+}
+
+// ── REPORT ────────────────────────────────────────────────
+function renderReport(){
+  const tbody=document.getElementById('rep-tbody');
+  const urgEl=document.getElementById('rep-urgent');
+  const proEl=document.getElementById('rep-inprog');
+  if(!tbody)return;
+  let rows='',urgR='',proR='';
+  const pm={urgent:'<span class="pri-pill pri-urgent">عاجل</span>',high:'<span class="pri-pill pri-high">مرتفع</span>',medium:'<span class="pri-pill pri-medium">متوسط</span>'};
+  SECTIONS.forEach(sec=>{
+    const{total,done,pct}=calcSec(sec);
+    rows+=`<tr><td><strong>${esc(sec.title)}</strong></td><td style="text-align:center">${total}</td><td style="text-align:center;color:var(--g700);font-weight:600">${done}</td><td><div class="mini-bar-w"><div class="mini-bar"><div class="mini-fill" style="width:${pct}%"></div></div><span style="font-size:11px;font-weight:600;color:var(--g700)">${pct}%</span></div></td><td>${pm[sec.priority]||''}</td><td style="font-size:11px;color:var(--t400)">${esc(sec.week)}</td></tr>`;
+    sec.tasks.forEach(t=>{
+      const s=ts(t.id);
+      if(s.status==='urgent')urgR+=`<div style="padding:7px 0;border-bottom:1px solid var(--bdl);font-size:12px"><span class="sbadge sb-urgent" style="margin-left:8px">${ST_AR.urgent}</span>${esc(t.text)}</div>`;
+      if(s.status==='inprog')proR+=`<div style="padding:7px 0;border-bottom:1px solid var(--bdl);font-size:12px"><span class="sbadge sb-inprog" style="margin-left:8px">${ST_AR.inprog}</span>${esc(t.text)}</div>`;
+    });
+  });
+  tbody.innerHTML=rows;
+  urgEl.innerHTML=urgR||'<div style="font-size:12px;color:var(--t300);padding:8px 0">لا توجد مهام عاجلة ✓</div>';
+  proEl.innerHTML=proR||'<div style="font-size:12px;color:var(--t300);padding:8px 0">لا توجد مهام قيد التنفيذ</div>';
+}
+
+// ── TIMELINE ──────────────────────────────────────────────
+function renderTimeline(){
+  const root=document.getElementById('tl-root');if(!root)return;
+  root.innerHTML=SECTIONS.map(sec=>{
+    const{pct,done}=calcSec(sec);
+    const cls=pct===100?'done':pct>0?'prog':'';
+    return`<div class="tl-item">
+      <div class="tl-left"><div class="tl-dot ${cls}">${pct===100?'✓':sec.num}</div><div class="tl-line"></div></div>
+      <div class="tl-content">
+        <div class="tl-title">${esc(sec.title)}<span class="tl-week-pill">${esc(sec.week)}</span><span class="pri-pill ${PRI_CLS[sec.priority]}" style="margin-right:auto">${PRI_AR[sec.priority]}</span></div>
+        <div class="tl-bar-row"><div class="tl-bar"><div class="tl-fill" style="width:${pct}%"></div></div><span class="tl-pct">${pct}%</span><span style="font-size:11px;color:var(--t400)">${done} من ${sec.tasks.length} مهام</span></div>
+      </div>
+    </div>`
+  }).join('');
+}
+
+// ── TAB / TOAST / DATE ────────────────────────────────────
+function switchTab(name,el){
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');document.getElementById('panel-'+name).classList.add('active');
+}
+let toastT;
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),1800)}
+document.getElementById('hdr-date').textContent=new Date().toLocaleDateString('ar-SA',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+
+// ── INIT ──────────────────────────────────────────────────
+loadAll();
+SECTIONS.forEach(s=>{
+  openMap[s.id]=true;
+  s.tasks.forEach(t=>{if(!taskState[t.id])taskState[t.id]={checked:false,status:'pending',note:''}});
+});
+renderAll();
+</script>
+</body>
+</html>
